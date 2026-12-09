@@ -20,6 +20,7 @@ type LetterPasswordModalProps = {
   onOpenChange: (open: boolean) => void;
   onConfirm: (data: LetterPasswordSchemaType) => void;
   isPending: boolean;
+  error?: string | null;
   letterLink: string | null;
   linkCopied: boolean;
   onCopyLink: () => void;
@@ -31,6 +32,7 @@ export default function LetterPasswordModal({
   onOpenChange,
   onConfirm,
   isPending,
+  error,
   letterLink,
   linkCopied,
   onCopyLink,
@@ -59,7 +61,10 @@ export default function LetterPasswordModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex flex-col items-center gap-5 px-5 pt-8 pb-6 sm:px-7">
+      <DialogContent
+        showCloseButton={false}
+        className="flex flex-col items-center gap-5 px-5 pt-8 pb-6 sm:px-7"
+      >
         <div className="grid size-18 place-items-center rounded-full border-[1.5px] border-dashed border-primary/45">
           <span className="grid size-13 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/40">
             {letterLink ? (
@@ -83,15 +88,15 @@ export default function LetterPasswordModal({
               </DialogDescription>
             </div>
 
-            <div className="flex w-full items-center gap-2 rounded-xl border border-dashed border-border bg-muted/50 py-1.5 pr-1.5 pl-3">
-              <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
+            <div className="flex w-full flex-col gap-2 rounded-xl border border-dashed border-border bg-muted/50 p-2 sm:flex-row sm:items-center sm:py-1.5 sm:pr-1.5 sm:pl-3">
+              <span className="min-w-0 flex-1 truncate px-1 text-sm text-muted-foreground sm:px-0">
                 {letterLink}
               </span>
               <Button
                 type="button"
                 variant="outline"
                 onClick={onCopyLink}
-                className="h-9 rounded-lg"
+                className="h-10 w-full rounded-lg sm:h-9 sm:w-auto"
               >
                 {linkCopied ? <Check /> : <Copy />}
                 {linkCopied ? "Copiado" : "Copiar link"}
@@ -158,6 +163,12 @@ export default function LetterPasswordModal({
                   </p>
                 )}
               </div>
+
+              {error && (
+                <p role="alert" className="text-sm text-red-500">
+                  {error}
+                </p>
+              )}
 
               <div className="flex flex-col gap-1.5 pt-1">
                 <Button
